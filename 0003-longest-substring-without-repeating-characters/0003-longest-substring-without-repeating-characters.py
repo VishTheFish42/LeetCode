@@ -1,25 +1,23 @@
 class Solution(object):
     def lengthOfLongestSubstring(self, s):
-        if (len(s) <= 1):
-            return len(s)
-        
+        # hash table mapping character to last seen index, max length
+        last_seen_hash = {}
+        max_length = 0
+
+        # start and end points for substring
         start = 0
         end = 0
-        max_length = 1
-        s_last_seen_hash = {s[0]: 0}
 
-        for i in range(1, len(s)):
-            if (s[i] not in s_last_seen_hash):
-                end = i
+        # iterate across every character in string
+        for index, letter in enumerate(s):
+            end = index
+            # letter seen before at index of at least start -> set start to 1 after last seen index
+            if (letter in last_seen_hash) and (last_seen_hash[letter] >= start):
+                start = last_seen_hash[letter] + 1
             else:
-                if (start >= (s_last_seen_hash[s[i]] + 1)):
-                    end = i
-                else:
-                    start = s_last_seen_hash[s[i]] + 1
+                max_length = max(max_length, end - start + 1)
 
-            if (end - start + 1 > max_length):
-                max_length = end - start + 1
+            # set the new last seen index of current letter
+            last_seen_hash[letter] = index
 
-            s_last_seen_hash[s[i]] = i
-        
         return max_length

@@ -1,7 +1,6 @@
 class Solution(object):
     def maxProfit(self, prices):
         max_profit = 0
-        cur_profit = 0
         buy = prices[0]
 
         # iterate across each right index
@@ -12,8 +11,7 @@ class Solution(object):
             if (sell < buy):
                 buy = sell
 
-            # adjust cur_profit and max_profit accordingly
-            cur_profit = max(cur_profit, sell - buy)
-            max_profit = max(max_profit, cur_profit)
+            # adjust max_profit accordingly
+            max_profit = max(max_profit, sell - buy)
 
         return max_profit

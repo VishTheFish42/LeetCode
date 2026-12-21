@@ -4,7 +4,7 @@ class Solution(object):
         triplet_set = set()
 
         # sort nums so that we can just append lists in numerical order
-        nums = sorted(nums)
+        nums.sort()
 
         # implement Two Sum with two pointers where target = 0 - nums[i]
         for i in range(0, len(nums) - 2):

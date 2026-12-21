@@ -1,7 +1,7 @@
 class Solution(object):
     def threeSum(self, nums):
         # use set to avoid duplicate triplets
-        triplet_set = set()
+        triplet_set = []
 
         # sort nums so that we can just append lists in numerical order
         nums.sort()
@@ -20,9 +20,13 @@ class Solution(object):
             # adjust pointers based on the sum
             while (j < k):
                 if (nums[j] + nums[k] == target):
-                    triplet_set.add(tuple([nums[i], nums[j], nums[k]]))
+                    triplet_set.append([nums[i], nums[j], nums[k]])
                     j += 1
                     k -= 1
+
+                    # adjust j so that we see a new number
+                    while (j < k) and (nums[j] == nums[j - 1]):
+                        j += 1
                 elif (nums[j] + nums[k] > target):
                     k -= 1
                 else:

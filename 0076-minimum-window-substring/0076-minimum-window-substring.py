@@ -42,11 +42,3 @@ class Solution(object):
                     substring = s[start:(end + 1)]
 
         return substring
-
-'''
-min_length = 5
-substring = 'cabwe'
-start = 0
-end = 4
-i = 7
-'''
